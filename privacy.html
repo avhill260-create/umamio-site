@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Umamio — GDPR Privacy Policy (v1.0.0)</title>
+  <link rel="icon" type="image/svg+xml" href="assets/umamio-logo.svg" />
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: #f1f5fb;
+      color: #0f172a;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; }
+    .card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.06);
+    }
+    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+    h2 { margin: 24px 0 8px; font-size: 18px; color: #ea580c; }
+    p, li { color: #334155; font-size: 15px; }
+    .meta { color: #64748b; font-size: 13px; margin-bottom: 20px; }
+    a { color: #ea580c; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="index.html">&larr; Back to Umamio</a> &nbsp;&middot;&nbsp; <a href="terms.html">Terms &amp; Conditions</a></p>
+    <div class="card">
+      <h1>Umamio GDPR Privacy Policy</h1>
+      <div class="meta">Version 1.0.0 &bull; Effective Date: December 20, 2026</div>
+
+      <h2>1. Data Controller</h2>
+      <p>Data Controller: Umamio App Operator<br />Contact / Privacy Inquiries: privacy@umamio.app</p>
+
+      <h2>2. Personal Data We Process</h2>
+      <ul>
+        <li><strong>Account Identity:</strong> Display name, <code>@username</code> handle, optional email address, salted password hash (local only), food bio, and profile color.</li>
+        <li><strong>Food &amp; Visit Records:</strong> Restaurant names, addresses, ratings, category weights, must-order dishes, personal notes, Elo scores, last-visited dates, visit counts, dietary restrictions, and flavor profiles.</li>
+        <li><strong>Social Graph:</strong> Friend requests, accepted friendships, and shared recommendations with personal notes.</li>
+        <li><strong>Compliance Audit:</strong> Timestamps and versions of your Terms &amp; Privacy acceptance and granular consent toggles.</li>
+      </ul>
+
+      <h2>3. Lawful Bases Under GDPR (Article 6)</h2>
+      <ul>
+        <li><strong>Contract Performance (Art. 6(1)(b)):</strong> Storing your account, personal rankings, visit history, wishlist, friendships, and recommendations you choose to send.</li>
+        <li><strong>Explicit Consent (Art. 6(1)(a)):</strong> Sending restaurant names/cities to external lookup services (Serper Web/Maps, Google Places, Cloud Vision OCR, or OpenStreetMap) when you query or refresh a restaurant, using optional device location for on-device visit prompts, and allowing accepted friends to browse your ranked list.</li>
+        <li><strong>Legal Obligation (Art. 6(1)(c)):</strong> Retaining minimal proof of consent acceptance and processing deletion/portability requests.</li>
+      </ul>
+
+      <h2>4. Data Minimization &amp; Visibility</h2>
+      <p>Your optional email address and authentication credentials are never published to the public friend-discovery directory (<code>public_users</code>). Accepted friends can only view your ranked picks if you enable &ldquo;Share Ranked Picks with Friends&rdquo;, and Firestore security rules restrict reads and writes to authenticated owners and authorized participants.</p>
+
+      <h2>5. Processors &amp; International Transfers</h2>
+      <p>When Firebase is enabled, data is processed by Google LLC (Firebase Authentication, Cloud Firestore, and Cloud Functions) under Google's Data Processing Addendum and Standard Contractual Clauses where applicable. Primary Firestore storage is provisioned in EU region <code>eur3</code> and Cloud Functions in <code>europe-west1</code>.</p>
+
+      <h2>6. Data Retention</h2>
+      <p>Your account and restaurant data are retained only as long as your account remains active. Cached external lookup results can be cleared immediately in Settings. Upon account deletion, local Room data, Firebase Auth credentials, and Firestore records are deleted.</p>
+
+      <h2>7. Your GDPR Rights (Articles 15&ndash;22)</h2>
+      <ul>
+        <li><strong>Right of Access &amp; Portability (Art. 15 &amp; 20):</strong> Export a complete machine-readable JSON copy of your profile, consents, places, friendships, and recommendations in Settings &rarr; Privacy &amp; GDPR &rarr; Export All My Data.</li>
+        <li><strong>Right to Rectification (Art. 16):</strong> Edit any place, visit date, or rating directly in the app.</li>
+        <li><strong>Right to Erasure (Art. 17):</strong> Permanently delete your account and all data in Settings &rarr; Privacy &amp; GDPR &rarr; Delete Account &amp; All Data.</li>
+        <li><strong>Right to Withdraw Consent (Art. 7(3)):</strong> Disable external lookups, location tracking, or friend list visibility anytime in Settings.</li>
+        <li><strong>Right to Complain (Art. 77):</strong> You have the right to lodge a complaint with your local EU/EEA Data Protection Supervisory Authority.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
