@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Umamio — Restaurant Ranking, Menu Price Lens &amp; Social Dining</title>
+  <meta name="description" content="Track your favorite restaurants, compare in-person vs. delivery app price ranges, catch relabeled dishes across menus, and pick where to eat with friends." />
+  <link rel="icon" type="image/svg+xml" href="assets/umamio-logo.svg" />
+  <style>
+    :root {
+      --bg: #f1f5fb;
+      --bg-accent-a: rgba(240, 125, 84, 0.14);
+      --bg-accent-b: rgba(56, 189, 248, 0.14);
+      --surface: rgba(255, 255, 255, 0.72);
+      --surface-strong: rgba(255, 255, 255, 0.92);
+      --border: rgba(15, 23, 42, 0.10);
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #ea580c;
+      --amber: #d97706;
+      --emerald: #059669;
+      --sky: #0284c7;
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="dark"] {
+      --bg: #0f1018;
+      --bg-accent-a: rgba(240, 125, 84, 0.16);
+      --bg-accent-b: rgba(124, 58, 237, 0.16);
+      --surface: rgba(24, 25, 38, 0.74);
+      --surface-strong: rgba(30, 32, 48, 0.92);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #f07d54;
+      --amber: #fbbf24;
+      --emerald: #34d399;
+      --sky: #38bdf8;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 500px at 10% -5%, var(--bg-accent-a), transparent 70%),
+        radial-gradient(900px 500px at 90% 5%, var(--bg-accent-b), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 18px;
+      border-radius: 20px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+    }
+    .brand img { width: 38px; height: 38px; border-radius: 12px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-links a, .theme-btn {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+    }
+    .nav-links a:hover, .theme-btn:hover {
+      color: var(--text);
+      background: var(--surface-strong);
+      border-color: var(--border);
+    }
+    .hero {
+      padding: 44px 8px 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding-top: 28px; }
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: rgba(240, 125, 84, 0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(32px, 4.5vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    .lead {
+      margin: 0 0 22px;
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #f07d54, #f59e0b);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+    }
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .preview-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .badge-score {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(5, 150, 105, 0.14);
+      color: var(--emerald);
+    }
+    .lens-box {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+    }
+    .lens-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .lens-range { font-size: 17px; font-weight: 900; margin: 2px 0; }
+    .lens-avg { font-size: 11px; color: var(--muted); }
+    .delta-pill {
+      font-size: 12px;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(217, 119, 6, 0.16);
+      color: var(--amber);
+    }
+    .label-diff {
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--sky);
+    }
+    .section-title {
+      margin: 42px 0 14px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .feat h3 { margin: 0 0 6px; font-size: 16px; }
+    .feat p { margin: 0; font-size: 14px; color: var(--muted); }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="index.html">
+        <img src="assets/umamio-logo.svg" alt="Umamio Logo" />
+        <span>Umamio</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy &amp; Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle theme">Theme</button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <div class="pill">Umamio for Android</div>
+        <h1>Know the true in-person vs. delivery price before you order.</h1>
+        <p class="lead">
+          Umamio keeps your restaurant rankings, compares low-to-high dine-in menus against major delivery apps, spots differently labeled identical dishes across menus, and helps your group decide where to eat tonight.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#features">Explore Umamio</a>
+          <a class="btn btn-ghost" href="privacy.html">GDPR Privacy &amp; Terms</a>
+        </div>
+      </div>
+
+      <div class="glass-card" aria-label="Price comparison preview">
+        <div class="preview-card-header">
+          <div>
+            <div style="font-weight:800;font-size:17px;">Salpoente</div>
+            <div style="font-size:12px;color:var(--muted);">Portuguese &middot; Aveiro &middot; &euro;&euro;&euro;</div>
+          </div>
+          <div class="badge-score">&#9733; 4.8</div>
+        </div>
+        <div class="lens-box">
+          <div>
+            <div class="lens-label">In Person</div>
+            <div class="lens-range">&euro;12 &ndash; &euro;30</div>
+            <div class="lens-avg">Avg &euro;21.50</div>
+          </div>
+          <div class="delta-pill">+21%</div>
+          <div style="text-align:right;">
+            <div class="lens-label">Uber Eats &middot; Glovo</div>
+            <div class="lens-range">&euro;14.50 &ndash; &euro;36</div>
+            <div class="lens-avg">Avg &euro;26.00</div>
+          </div>
+        </div>
+        <div class="label-diff">&#8644; Same dish relabeled: &ldquo;Bacalhau &agrave; Br&aacute;s&rdquo; &harr; &ldquo;Bacalhau a Bras (Indiv.)&rdquo;</div>
+      </div>
+    </section>
+
+    <h2 class="section-title" id="features">Designed for diners &amp; transparent pricing</h2>
+    <div class="grid-3">
+      <div class="glass-card feat">
+        <h3>Low-to-High &amp; Average Price Lens</h3>
+        <p>See typical in-person vs. delivery app price ranges and averages right on every restaurant card, plus saved official menu PDFs.</p>
+      </div>
+      <div class="glass-card feat">
+        <h3>Same-Dish Label Comparison</h3>
+        <p>Automatically pairs dishes across dine-in menus and delivery apps even when labels translate words, reorder terms, or add portion notes.</p>
+      </div>
+      <div class="glass-card feat">
+        <h3>Natural Eating &amp; Drinking Search</h3>
+        <p>Search effortlessly with phrases like &ldquo;fine dining porto&rdquo;, &ldquo;peruvian&rdquo;, or &ldquo;wine bar paris&rdquo; &mdash; focused purely on restaurants, cafes, bars, and bakeries.</p>
+      </div>
+      <div class="glass-card feat">
+        <h3>Palate Duel &amp; Flavor Profile</h3>
+        <p>Refine your personal taste profile with quick head-to-head matchups alongside dietary preferences and favorite cuisines.</p>
+      </div>
+      <div class="glass-card feat">
+        <h3>Going Out Tonight with Friends</h3>
+        <p>Select dinner companions and blend everyone's dietary needs and flavor preferences into curated group picks for the evening.</p>
+      </div>
+      <div class="glass-card feat">
+        <h3>Visit History &amp; Privacy First</h3>
+        <p>Track when you last visited, share recommendations with trusted friends, and stay in full control with GDPR data export and one-tap deletion.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title" id="privacy">Privacy, Transparency &amp; Support</h2>
+    <div class="glass-card">
+      <p style="margin:0 0 12px;font-size:15px;color:var(--muted);">
+        Umamio is built with privacy-by-design: optional lookups and visit prompts are strictly opt-in, your email is never exposed in friend search, and complete GDPR data export and deletion controls live right inside Settings.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-ghost" href="privacy.html">Read GDPR Privacy Policy (v1.0.0)</a>
+        <a class="btn btn-ghost" href="terms.html">Read Terms &amp; Conditions (v1.0.0)</a>
+        <a class="btn btn-ghost" href="mailto:privacy@umamio.app">Contact Support</a>
+      </div>
+    </div>
+
+    <footer>
+      <span>Umamio &bull; All rights reserved</span>
+      <div style="display:flex;gap:16px;">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var saved = localStorage.getItem('umamio_site_theme');
+      root.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('umamio_site_theme', next);
+      });
+    })();
+  </script>
+</body>
+</html>
