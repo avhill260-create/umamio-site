@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#211828"/>
+      <stop offset="100%" stop-color="#14101A"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F07D54" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#F8B856" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="bowlGrad" x1="28" y1="54" x2="92" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F07D54"/>
+      <stop offset="100%" stop-color="#F8B856"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="116" height="116" rx="30" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="2.5"/>
+  <path d="M28.8 54 C28.8 86.4 44.4 96 60 96 C75.6 96 91.2 86.4 91.2 54 L79.2 54 C79.2 76.8 69.6 85.2 60 85.2 C50.4 85.2 40.8 76.8 40.8 54 Z" fill="url(#bowlGrad)"/>
+  <path d="M60 19.2 L64.8 33.6 L78 38.4 L64.8 43.2 L60 57.6 L55.2 43.2 L42 38.4 L55.2 33.6 Z" fill="#FFF7ED"/>
+</svg>
